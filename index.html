@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>What's For Dinner</title>
+    <link rel="shortcut icon" href="./images/favicon.png" type="image/x-icon" />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="./libraries/fontawesome-free-7.1.0/css/all.min.css"
+    />
+    <!-- Bootstrap -->
+    <link
+      rel="stylesheet"
+      href="./libraries/bootstrap-5.3.8-dist/css/bootstrap.min.css"
+    />
+    <!-- Custom Style Sheets -->
+    <link rel="stylesheet" href="./css/utilities.css" />
+    <link rel="stylesheet" href="./css/index.css" />
+  </head>
+  <body>
+    <!-- Begin Navbar -->
+    <nav class="navbar navbar-expand-md py-3 b-shadow-sm bg-white">
+      <div class="container-fluid container-md">
+        <div class="d-flex gap-3">
+          <div
+            class="website-logo d-flex align-items-center justify-content-center text-white fs-xl rounded-circle b-shadow"
+          >
+            <i class="fa-solid fa-utensils"></i>
+          </div>
+          <div class="website-logo-text">
+            <h1 class="title fs-lg md-fs-2xl fw-bold">What's For Dinner</h1>
+            <p class="subtitle fs-xs md-fs-sm">You daily meal inspiration</p>
+          </div>
+        </div>
+        <button
+          class="navbar-toggler border-0 transition-all duration-300"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <!-- <span class="navbar-toggler-icon"></span> -->
+          <i class="fa-solid fa-bars fs-2xl"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul
+            class="navbar-nav ms-md-auto mt-3 mt-md-0 p-3 pb-0 p-md-0 align-items-md-center"
+          >
+            <li class="nav-item">
+              <a class="nav-link d-flex align-items-center" href="#">
+                <i class="nav-icon fs-xl fa-solid fa-bookmark"> </i>
+                <span class="d-md-none">Saved Recipes</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link d-flex align-items-center" href="#">
+                <i class="nav-icon fs-xl fa-solid fa-clock-rotate-left"> </i>
+                <span class="d-md-none">Recent</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link d-flex align-items-center" href="#">
+                <i class="nav-icon fs-xl fa-solid fa-gear"> </i>
+                <span class="d-md-none">Settings</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link d-flex align-items-center" href="#">
+                <img
+                  src="./images/avatar-4.jpg"
+                  alt=""
+                  class="rounded-circle nav-avatar"
+                />
+                <span class="d-md-none">Profile</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- End Navbar -->
+
+    <!-- Begin Main -->
+    <main id="main-content" class="main-content">
+      <div class="container-fluid container-md">
+        <div
+          id="recipe-display"
+          class="recipe-display bg-white border b-shadow-lg overflow-hidden"
+        >
+          <div class="row">
+            <div class="col-2-5 recipe-display-left position-relative">
+              <!-- recipes image  -->
+              <img
+                id="recipe-img"
+                src="./images/recipe-01.jpeg"
+                alt=""
+                class="recipe-img object-cover w-100 h-100"
+              />
+
+              <!-- rating  -->
+              <div
+                class="rating-container bg-white px-3 py-2 b-shadow rounded-pill position-absolute"
+              >
+                <div class="d-flex align-items-center gap-2 fs-sm md-fs-base">
+                  <i class="rating-icon fa-solid fa-star"></i>
+                  <span id="rating-average" class="rating-average fw-semibold"
+                    >4.7</span
+                  >
+                  <span id="rating-count" class="rating-count"
+                    >(312 reviews)</span
+                  >
+                </div>
+              </div>
+
+              <!-- recipe stats -->
+              <div class="recipe-stats position-absolute b-shadow p-md-4">
+                <div
+                  class="d-flex align-items-center justify-content-between gap-3"
+                >
+                  <!-- prep time -->
+                  <div class="recipe-stats-item text-center flex-grow-1">
+                    <i
+                      class="icon prep-time-icon fs-lg md-fs-2xl fa-solid fa-clock"
+                    ></i>
+                    <p class="text fs-xs md-fs-sm">Prep Time</p>
+                    <p
+                      class="data fs-sm md-fs-base fw-bold"
+                      id="prep-time-data"
+                    >
+                      15 min
+                    </p>
+                  </div>
+
+                  <!-- cook time -->
+                  <div class="recipe-stats-item text-center flew-grow-1">
+                    <i
+                      class="icon cook-time-icon fs-lg md-fs-2xl fa-solid fa-fire-burner"
+                    ></i>
+                    <p class="text fs-xs md-fs-sm">Cook Time</p>
+                    <p
+                      class="data fs-sm md-fs-base fw-bold"
+                      id="cook-time-data"
+                    >
+                      15 min
+                    </p>
+                  </div>
+
+                  <!-- servings -->
+                  <div class="recipe-stats-item text-center flex-grow-1">
+                    <i
+                      class="icon servings-count-icon fs-lg md-fs-2xl fa-solid fa-users"
+                    ></i>
+                    <p class="text fs-xs md-fs-sm">Servings</p>
+                    <p
+                      class="data fs-sm md-fs-base fw-bold"
+                      id="servings-count-data"
+                    >
+                      4 people
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-3-5 recipe-display-right">
+              <!-- top part -->
+              <div
+                class="mb-4 d-flex flex-column flex-md-row justify-content-between gap-4"
+              >
+                <!-- badges and title -->
+                <div class="order-1">
+                  <!-- badges -->
+                  <div class="d-flex align-items-center gap-3 mb-3">
+                    <div
+                      id="difficulty-badge"
+                      class="recipe-badge difficulty-badge fs-xs fw-semibold rounded-pill"
+                    >
+                      Easy
+                    </div>
+                    <div
+                      id="category-badge"
+                      class="recipe-badge category-badge fs-xs fw-semibold rounded-pill"
+                    >
+                      Italian
+                    </div>
+                  </div>
+
+                  <!-- title -->
+                  <h2
+                    id="recipe-name"
+                    class="recipe-name fs-2xl md-fs-4xl fw-bold mb-2"
+                  >
+                    Lasagna Bolognese
+                  </h2>
+                  <!-- description` -->
+                  <p
+                    id="recipe-description"
+                    class="recipe-description fs-sm md-fs-lg"
+                  >
+                    Layered Italian pasta with rich meat sauce and béchamel
+                  </p>
+                </div>
+
+                <!-- buttons -->
+                <div
+                  class="order-0 order-md-1 align-self-end align-self-md-center d-flex gap-2"
+                >
+                  <button
+                    class="recipe-btn d-flex align-items-center justify-content-center transition-all duration-200"
+                  >
+                    <i class="fa-solid fa-bookmark"></i>
+                  </button>
+                  <button
+                    class="recipe-btn d-flex align-items-center justify-content-center transition-all duration-200"
+                  >
+                    <i class="fa-solid fa-share-nodes"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- extended warning -->
+              <div
+                id="time-warning"
+                class="time-warning mb-4 p-3 rounded-3 d-flex align-items-center"
+              >
+                <!-- warning icon -->
+                <i
+                  class="time-warning-icon fs-xl fa-solid fa-triangle-exclamation"
+                ></i>
+
+                <div>
+                  <p class="time-warning-title fs-sm md-fs-base fw-semibold">
+                    Extended Preparation Time
+                  </p>
+                  <p class="time-warning-content fs-xs md-fs-sm">
+                    This recipe requires more than 45 minutes to prepare. Plan
+                    accordingly!
+                  </p>
+                </div>
+              </div>
+
+              <!-- nav and tabs -->
+              <!-- tabs -->
+              <ul
+                class="nav nav-pills p-3 mb-4 fs-xs md-fs-base fw-semibold justify-content-center gap-2 flex-sm-nowrap"
+                id="pills-tab"
+                role="tablist"
+              >
+                <!-- ingredients -->
+                <li class="nav-item" role="presentation">
+                  <button
+                    class="nav-link p-0 pb-2 px-3 active"
+                    id="pills-ingredients-tab"
+                    data-bs-toggle="pill"
+                    data-bs-target="#pills-ingredients"
+                    type="button"
+                    role="tab"
+                    aria-controls="pills-ingredients"
+                    aria-selected="true"
+                  >
+                    <i class="me-1 me-md-2 fa-solid fa-list-check"></i>
+                    <span>Ingredients</span>
+                  </button>
+                </li>
+
+                <!-- instructions -->
+                <li class="nav-item" role="presentation">
+                  <button
+                    class="nav-link p-0 pb-2 px-3"
+                    id="pills-instructions-tab"
+                    data-bs-toggle="pill"
+                    data-bs-target="#pills-instructions"
+                    type="button"
+                    role="tab"
+                    aria-controls="pills-instructions"
+                    aria-selected="false"
+                  >
+                    <i class="me-1 me-md-2 fa-solid fa-book-open"></i>
+                    <span>Instructions</span>
+                  </button>
+                </li>
+
+                <!-- nutrition -->
+                <li class="nav-item" role="presentation">
+                  <button
+                    class="nav-link p-0 pb-2 px-3"
+                    id="pills-nutrition-tab"
+                    data-bs-toggle="pill"
+                    data-bs-target="#pills-nutrition"
+                    type="button"
+                    role="tab"
+                    aria-controls="pills-nutrition"
+                    aria-selected="false"
+                  >
+                    <i class="me-1 me-md-2 fa-solid fa-chart-pie"></i>
+                    <span>Nutrition</span>
+                  </button>
+                </li>
+
+                <!-- chef's tips -->
+                <li class="nav-item" role="presentation">
+                  <button
+                    class="nav-link p-0 pb-2 px-3"
+                    id="pills-cheftip-tab"
+                    data-bs-toggle="pill"
+                    data-bs-target="#pills-cheftip"
+                    type="button"
+                    role="tab"
+                    aria-controls="pills-cheftip"
+                    aria-selected="false"
+                  >
+                    <i class="me-1 me-md-2 fa-solid fa-lightbulb"></i>
+                    <span>Chef's Tips</span>
+                  </button>
+                </li>
+              </ul>
+
+              <!-- Panes -->
+              <div class="tab-content" id="pills-tabContent">
+                <!-- ingredients -->
+                <div
+                  class="tab-pane show active"
+                  id="pills-ingredients"
+                  role="tabpanel"
+                  aria-labelledby="pills-ingredients-tab"
+                  tabindex="0"
+                >
+                  <div class="pane ingredients-pane p-4">
+                    <ul
+                      id="ingredients-list"
+                      class="ingredients-list list-unstyled d-flex flex-column gap-3"
+                    >
+                      <li class="d-flex align-items-start">
+                        <div
+                          class="ingredients-item-symbol d-flex align-items-center justify-content-center flex-shrink-0 text-white fs-xs fw-bold rounded-circle"
+                        >
+                          1
+                        </div>
+                        <span>3 large eggplants, sliced</span>
+                      </li>
+                      <li class="d-flex align-items-start">
+                        <div
+                          class="ingredients-item-symbol d-flex align-items-center justify-content-center flex-shrink-0 text-white fs-xs fw-bold rounded-circle"
+                        >
+                          1
+                        </div>
+                        <span>3 large eggplants, sliced</span>
+                      </li>
+                      <li class="d-flex align-items-start">
+                        <div
+                          class="ingredients-item-symbol d-flex align-items-center justify-content-center flex-shrink-0 text-white fs-xs fw-bold rounded-circle"
+                        >
+                          1
+                        </div>
+                        <span>3 large eggplants, sliced</span>
+                      </li>
+                      <li class="d-flex align-items-start">
+                        <div
+                          class="ingredients-item-symbol d-flex align-items-center justify-content-center flex-shrink-0 text-white fs-xs fw-bold rounded-circle"
+                        >
+                          1
+                        </div>
+                        <span>3 large eggplants, sliced</span>
+                      </li>
+                      <li class="d-flex align-items-start">
+                        <div
+                          class="ingredients-item-symbol d-flex align-items-center justify-content-center flex-shrink-0 text-white fs-xs fw-bold rounded-circle"
+                        >
+                          1
+                        </div>
+                        <span>3 large eggplants, sliced</span>
+                      </li>
+                      <li class="d-flex align-items-start">
+                        <div
+                          class="ingredients-item-symbol d-flex align-items-center justify-content-center flex-shrink-0 text-white fs-xs fw-bold rounded-circle"
+                        >
+                          1
+                        </div>
+                        <span>3 large eggplants, sliced</span>
+                      </li>
+                      <li class="d-flex align-items-start">
+                        <div
+                          class="ingredients-item-symbol d-flex align-items-center justify-content-center flex-shrink-0 text-white fs-xs fw-bold rounded-circle"
+                        >
+                          1
+                        </div>
+                        <span>3 large eggplants, sliced</span>
+                      </li>
+                      <li class="d-flex align-items-start">
+                        <div
+                          class="ingredients-item-symbol d-flex align-items-center justify-content-center flex-shrink-0 text-white fs-xs fw-bold rounded-circle"
+                        >
+                          1
+                        </div>
+                        <span>3 large eggplants, sliced</span>
+                      </li>
+                      <li class="d-flex align-items-start">
+                        <div
+                          class="ingredients-item-symbol d-flex align-items-center justify-content-center flex-shrink-0 text-white fs-xs fw-bold rounded-circle"
+                        >
+                          1
+                        </div>
+                        <span>3 large eggplants, sliced</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- instructions -->
+                <div
+                  class="tab-pane"
+                  id="pills-instructions"
+                  role="tabpanel"
+                  aria-labelledby="pills-instructions-tab"
+                  tabindex="0"
+                >
+                  <div class="instructions-pane pane p-4">
+                    <ul
+                      id="instructions-list"
+                      class="instructions-list list-unstyled d-flex flex-column gap-4"
+                    >
+                      <li class="d-flex align-items-center gap-3">
+                        <div
+                          class="instructions-item-symbol d-flex align-items-center justify-content-center text-white fs-xl fw-bold flex-shrink-0 rounded-4"
+                        >
+                          1
+                        </div>
+                        <span class="instructions-item-text"
+                          >Cook ground beef with onion and carrots until
+                          browned. Add tomatoes and simmer for 30 minutes.</span
+                        >
+                      </li>
+                      <li class="d-flex align-items-center gap-3">
+                        <div
+                          class="instructions-item-symbol d-flex align-items-center justify-content-center text-white fs-xl fw-bold flex-shrink-0 rounded-4"
+                        >
+                          1
+                        </div>
+                        <span class="instructions-item-text"
+                          >Cook ground beef with onion and carrots until
+                          browned. Add tomatoes and simmer for 30 minutes.</span
+                        >
+                      </li>
+                      <li class="d-flex align-items-center gap-3">
+                        <div
+                          class="instructions-item-symbol d-flex align-items-center justify-content-center text-white fs-xl fw-bold flex-shrink-0 rounded-4"
+                        >
+                          1
+                        </div>
+                        <span class="instructions-item-text"
+                          >Cook ground beef with onion and carrots until
+                          browned. Add tomatoes and simmer for 30 minutes.</span
+                        >
+                      </li>
+                      <li class="d-flex align-items-center gap-3">
+                        <div
+                          class="instructions-item-symbol d-flex align-items-center justify-content-center text-white fs-xl fw-bold flex-shrink-0 rounded-4"
+                        >
+                          1
+                        </div>
+                        <span class="instructions-item-text"
+                          >Cook ground beef with onion and carrots until
+                          browned. Add tomatoes and simmer for 30 minutes.</span
+                        >
+                      </li>
+                      <li class="d-flex align-items-center gap-3">
+                        <div
+                          class="instructions-item-symbol d-flex align-items-center justify-content-center text-white fs-xl fw-bold flex-shrink-0 rounded-4"
+                        >
+                          1
+                        </div>
+                        <span class="instructions-item-text"
+                          >Cook ground beef with onion and carrots until
+                          browned. Add tomatoes and simmer for 30 minutes.</span
+                        >
+                      </li>
+                      <li class="d-flex align-items-center gap-3">
+                        <div
+                          class="instructions-item-symbol d-flex align-items-center justify-content-center text-white fs-xl fw-bold flex-shrink-0 rounded-4"
+                        >
+                          1
+                        </div>
+                        <span class="instructions-item-text"
+                          >Cook ground beef with onion and carrots until
+                          browned. Add tomatoes and simmer for 30 minutes.</span
+                        >
+                      </li>
+                      <li class="d-flex align-items-center gap-3">
+                        <div
+                          class="instructions-item-symbol d-flex align-items-center justify-content-center text-white fs-xl fw-bold flex-shrink-0 rounded-4"
+                        >
+                          1
+                        </div>
+                        <span class="instructions-item-text"
+                          >Cook ground beef with onion and carrots until
+                          browned. Add tomatoes and simmer for 30 minutes.</span
+                        >
+                      </li>
+                      <li class="d-flex align-items-center gap-3">
+                        <div
+                          class="instructions-item-symbol d-flex align-items-center justify-content-center text-white fs-xl fw-bold flex-shrink-0 rounded-4"
+                        >
+                          1
+                        </div>
+                        <span class="instructions-item-text"
+                          >Cook ground beef with onion and carrots until
+                          browned. Add tomatoes and simmer for 30 minutes.</span
+                        >
+                      </li>
+                      <li class="d-flex align-items-center gap-3">
+                        <div
+                          class="instructions-item-symbol d-flex align-items-center justify-content-center text-white fs-xl fw-bold flex-shrink-0 rounded-4"
+                        >
+                          1
+                        </div>
+                        <span class="instructions-item-text"
+                          >Cook ground beef with onion and carrots until
+                          browned. Add tomatoes and simmer for 30 minutes.</span
+                        >
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- nutrition -->
+                <div
+                  class="tab-pane"
+                  id="pills-nutrition"
+                  role="tabpanel"
+                  aria-labelledby="pills-nutrition-tab"
+                  tabindex="0"
+                >
+                  <div id="nutrition-pane" class="nutrition-pane pane p-4">
+                    <div class="row">
+                      <!-- Calories -->
+                      <div class="col-md-6 mb-3">
+                        <div
+                          class="nutrition-item p-3 d-flex align-items-center justify-content-between"
+                        >
+                          <div class="d-flex align-items-center">
+                            <div
+                              class="nutrition-item-icon calories-icon d-flex align-items-center justify-content-center rounded-3"
+                            >
+                              <i class="fa-solid fa-fire"></i>
+                            </div>
+                            <span
+                              class="nutiriton-item-title fs-xs md-fs-base fw-medium"
+                              >Calories</span
+                            >
+                          </div>
+                          <span
+                            id="calories-value"
+                            class="nutrition-item-value fs-base md-fs-xl fw-bold"
+                            >540 Kcal</span
+                          >
+                        </div>
+                      </div>
+
+                      <!-- Protein -->
+                      <div class="col-md-6 mb-3">
+                        <div
+                          class="nutrition-item p-3 d-flex align-items-center justify-content-between"
+                        >
+                          <div class="d-flex align-items-center">
+                            <div
+                              class="nutrition-item-icon protein-icon d-flex align-items-center justify-content-center rounded-3"
+                            >
+                              <i class="fa-solid fa-dumbbell"></i>
+                            </div>
+                            <span
+                              class="nutiriton-item-title fs-xs md-fs-base fw-medium"
+                              >Protein</span
+                            >
+                          </div>
+                          <span
+                            id="protein-value"
+                            class="nutrition-item-value fs-base md-fs-xl fw-bold"
+                            >35g</span
+                          >
+                        </div>
+                      </div>
+
+                      <!-- Carbohydrates -->
+                      <div class="col-md-6 mb-3">
+                        <div
+                          class="nutrition-item p-3 d-flex align-items-center justify-content-between"
+                        >
+                          <div class="d-flex align-items-center">
+                            <div
+                              class="nutrition-item-icon carbohydrates-icon d-flex align-items-center justify-content-center rounded-3"
+                            >
+                              <i class="fa-solid fa-wheat-awn"></i>
+                            </div>
+                            <span
+                              class="nutiriton-item-title fs-xs md-fs-base fw-medium"
+                              >Carbohydrates</span
+                            >
+                          </div>
+                          <span
+                            id="carbohydrates-value"
+                            class="nutrition-item-value fs-base md-fs-xl fw-bold"
+                            >28g</span
+                          >
+                        </div>
+                      </div>
+
+                      <!-- fat -->
+                      <div class="col-md-6 mb-3">
+                        <div
+                          class="nutrition-item p-3 d-flex align-items-center justify-content-between"
+                        >
+                          <div class="d-flex align-items-center">
+                            <div
+                              class="nutrition-item-icon fat-icon d-flex align-items-center justify-content-center rounded-3"
+                            >
+                              <i class="fa-solid fa-droplet"></i>
+                            </div>
+                            <span
+                              class="nutiriton-item-title fs-xs md-fs-base fw-medium"
+                              >Fat</span
+                            >
+                          </div>
+                          <span
+                            id="fat-value"
+                            class="nutrition-item-value fs-base md-fs-xl fw-bold"
+                            >14g</span
+                          >
+                        </div>
+                      </div>
+
+                      <!-- fiber -->
+                      <div class="col-md-6 mb-3">
+                        <div
+                          class="nutrition-item p-3 d-flex align-items-center justify-content-between"
+                        >
+                          <div class="d-flex align-items-center">
+                            <div
+                              class="nutrition-item-icon fiber-icon d-flex align-items-center justify-content-center rounded-3"
+                            >
+                              <i class="fa-solid fa-seedling"></i>
+                            </div>
+                            <span
+                              class="nutiriton-item-title fs-xs md-fs-base fw-medium"
+                              >Fiber</span
+                            >
+                          </div>
+                          <span
+                            id="fiber-value"
+                            class="nutrition-item-value fs-base md-fs-xl fw-bold"
+                            >4g</span
+                          >
+                        </div>
+                      </div>
+
+                      <!-- sodium -->
+                      <div class="col-md-6 mb-3">
+                        <div
+                          class="nutrition-item p-3 d-flex align-items-center justify-content-between"
+                        >
+                          <div class="d-flex align-items-center">
+                            <div
+                              class="nutrition-item-icon sodium-icon d-flex align-items-center justify-content-center rounded-3"
+                            >
+                              <i class="fa-solid fa-cube"></i>
+                            </div>
+                            <span
+                              class="nutiriton-item-title fs-xs md-fs-base fw-medium"
+                              >Sodium</span
+                            >
+                          </div>
+                          <span
+                            id="sodium-value"
+                            class="nutrition-item-value fs-base md-fs-xl fw-bold"
+                            >980mg</span
+                          >
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- chef's tips -->
+                <div
+                  class="tab-pane"
+                  id="pills-cheftip"
+                  role="tabpanel"
+                  aria-labelledby="pills-cheftip-tab"
+                  tabindex="0"
+                >
+                  <div class="cheftip-pane pane p-4">
+                    <ul
+                      id="cheftip-list"
+                      class="cheftip-list list-unstyled d-flex flex-column gap-3"
+                    >
+                      <li class="p-3 d-flex align-items-center">
+                        <i
+                          class="cheftip-item-icon fs-xl fa-solid fa-circle-check"
+                        ></i>
+                        <p class="cheftip-item-text">
+                          Patience is key - don't rush the onion caramelization
+                        </p>
+                      </li>
+
+                      <li class="p-3 d-flex align-items-center">
+                        <i
+                          class="cheftip-item-icon fs-xl fa-solid fa-circle-check"
+                        ></i>
+                        <p class="cheftip-item-text">
+                          Patience is key - don't rush the onion caramelization
+                        </p>
+                      </li>
+
+                      <li class="p-3 d-flex align-items-center">
+                        <i
+                          class="cheftip-item-icon fs-xl fa-solid fa-circle-check"
+                        ></i>
+                        <p class="cheftip-item-text">
+                          Patience is key - don't rush the onion caramelization
+                        </p>
+                      </li>
+
+                      <li class="p-3 d-flex align-items-center">
+                        <i
+                          class="cheftip-item-icon fs-xl fa-solid fa-circle-check"
+                        ></i>
+                        <p class="cheftip-item-text">
+                          Patience is key - don't rush the onion caramelization
+                        </p>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="recipe-btn-container d-flex align-items-center">
+                <button
+                  id="random-recipe-btn"
+                  class="random-recipe-btn px-3 px-md-4 text-white fs-sm md-fs-base fw-semibold b-shadow hover-b-shadow-lg transition-all duration-300"
+                  onclick="displayAll()"
+                >
+                  <i class="fa-solid fa-rotate"></i>
+                  <span> Try Another Recipe </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <!-- End Main -->
+
+    <!-- Bootstrap JS -->
+    <script src="./libraries/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="./index.js"></script>
+  </body>
+</html>
